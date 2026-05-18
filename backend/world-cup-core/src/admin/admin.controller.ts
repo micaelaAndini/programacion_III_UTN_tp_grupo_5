@@ -18,6 +18,7 @@ export class AdminController extends AbstractController {
     return this.createOkResponse({
       teamId: config.teamId,
       lang: config.lang,
+      theme: config.theme,
     });
   }
 }
