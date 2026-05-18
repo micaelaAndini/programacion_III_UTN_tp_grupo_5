@@ -4,6 +4,7 @@ import { filter, map, startWith } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AdminService } from './shared/admin/service/admin.service';
 import { UiVisualsService } from './core/services/ui-visuals.service';
+import { ThemeService } from './core/services/theme.service';
 
 @Component({
   selector: 'app-root',
@@ -18,6 +19,7 @@ export class AppComponent implements OnInit {
     private readonly activatedRoute: ActivatedRoute,
     private readonly destroyRef: DestroyRef,
     private readonly uiVisualsService: UiVisualsService,
+    private readonly themeService: ThemeService,
   ) {}
 
   topbarTitle = 'Plantel';
@@ -97,6 +99,9 @@ export class AppComponent implements OnInit {
       .subscribe((team) => {
         this.teamName = team?.name ?? 'ARG';
         this.teamId = (team?.teamId ?? 'arg').toLowerCase();
+        if (team?.theme) {
+          this.themeService.applyTheme(team.theme);
+        }
         this.updateTopbarText();
       });
 

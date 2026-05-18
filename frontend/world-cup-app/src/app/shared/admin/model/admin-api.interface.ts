@@ -1,10 +1,11 @@
-import { Team } from '../../../core/models/team.interface';
+import { Team, TeamTheme } from '../../../core/models/team.interface';
 
 export type AppLang = 'es' | 'en';
 
 export interface AdminConfigData {
   teamId: string;
   lang: AppLang;
+  theme: TeamTheme;
 }
 
 export interface AdminCurrentTeamData {

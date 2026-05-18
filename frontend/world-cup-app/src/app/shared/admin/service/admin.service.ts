@@ -26,6 +26,7 @@ export class AdminService extends BaseApiService {
           name: normalizedTeamId.toUpperCase(),
           teamName: normalizedTeamId.toUpperCase(),
           flag: '⚽',
+          theme: config?.theme || null,
         } as Team);
       }),
       map(() => undefined),
